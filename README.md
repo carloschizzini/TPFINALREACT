@@ -31,4 +31,4 @@ Conectar el repositorio y desplegar. El comando de compilación es `npm run buil
 
 Catálogo con búsqueda y paginación, detalle de producto, carrito con Context API, registro e ingreso con Firebase, y panel protegido con alta, edición y eliminación de productos. El stock es un número entero que se configura en el panel. El carrito limita las cantidades al stock disponible y se ajusta cuando este cambia, pero no reserva unidades ni descuenta inventario: es una demostración sin pedidos ni pagos reales.
 
-La búsqueda y la paginación se hacen en el navegador sobre los productos recibidos de Firebase. Para un catálogo muy grande sería necesario paginar también las consultas a la base de datos.
+Al recorrer el catálogo sin buscar, Firebase entrega seis productos por página y uno adicional para detectar si existe una página siguiente. La búsqueda por fragmentos de nombre o categoría consulta el catálogo completo y filtra en el navegador, ya que Firestore no ofrece búsqueda de texto libre. Para un catálogo muy grande se podría incorporar un servicio de búsqueda específico.
