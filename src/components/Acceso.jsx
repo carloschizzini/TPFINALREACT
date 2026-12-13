@@ -46,6 +46,13 @@ function Acceso({ registro = false }) {
             ? "Registrate para crear tu cuenta."
             : "Ingresá con tu correo y contraseña."}
         </p>
+        {!registro && (
+          <div className="alert alert-info">
+            <strong>Acceso de administrador para evaluación</strong>
+            <div>Usuario: admin@gmail.com</div>
+            <div>Contraseña: admin123</div>
+          </div>
+        )}
         <label>
           Correo electrónico
           <input
