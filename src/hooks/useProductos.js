@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { collection, getDocs } from "firebase/firestore";
+import { collection, onSnapshot } from "firebase/firestore";
 import { db } from "../firebase/config";
 import { mensajeError } from "../utils";
 
@@ -9,31 +9,20 @@ function useProductos() {
   const [error, setError] = useState("");
   const [version, setVersion] = useState(0);
   useEffect(() => {
-    let activo = true;
-    async function cargar() {
-      setCargando(true);
-      setError("");
-      if (!db) {
-        setError("Falta configurar Firebase para cargar los productos.");
-        setCargando(false);
-        return;
-      }
-      try {
-        const datos = await getDocs(collection(db, "productos"));
-        if (activo)
-          setProductos(
-            datos.docs.map((item) => ({ id: item.id, ...item.data() })),
-          );
-      } catch (err) {
-        if (activo) setError(mensajeError(err));
-      } finally {
-        if (activo) setCargando(false);
-      }
+    setCargando(true);
+    setError("");
+    if (!db) {
+      setError("Falta configurar Firebase para cargar los productos.");
+      setCargando(false);
+      return;
     }
-    cargar();
-    return () => {
-      activo = false;
-    };
+    return onSnapshot(collection(db, "productos"), (datos) => {
+      setProductos(datos.docs.map((item) => ({ ...item.data(), id: item.id })));
+      setCargando(false);
+    }, (err) => {
+      setError(mensajeError(err));
+      setCargando(false);
+    });
   }, [version]);
   return {
     productos,

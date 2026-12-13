@@ -3,7 +3,9 @@ import { useCarrito } from "../../context/CarritoContext";
 import { dinero } from "../../utils";
 
 function Tarjeta({ producto }) {
-  const { agregarACarrito } = useCarrito();
+  const { agregarACarrito, carrito } = useCarrito();
+  const stock = Number.isSafeInteger(producto.stock) && producto.stock > 0 ? producto.stock : 0;
+  const cantidad = carrito.find((item) => item.id === producto.id)?.cantidad || 0;
   return (
     <article className="tarjeta">
       <Link to={`/producto/${producto.id}`} className="imagenProducto">
@@ -18,11 +20,14 @@ function Tarjeta({ producto }) {
         <Link className="nombreProducto" to={`/producto/${producto.id}`}>
           {producto.nombre}
         </Link>
+        <p>{stock > 0 ? `Disponibles: ${stock}` : "Sin stock"}</p>
+        {stock > 0 && cantidad >= stock && <p>Máximo disponible en el carrito</p>}
         <div className="tarjetaPie">
           <strong>{dinero(producto.precio)}</strong>
           <button
             className="sumar"
             aria-label={`Agregar ${producto.nombre} al carrito`}
+            disabled={cantidad >= stock}
             onClick={() => agregarACarrito({ producto, cantidad: 1 })}
           >
             +

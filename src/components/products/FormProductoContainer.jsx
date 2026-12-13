@@ -3,7 +3,7 @@ import { addDoc, collection, doc, updateDoc } from "firebase/firestore";
 import { db } from "../../firebase/config";
 import FormProducto from "./FormProducto";
 
-const estadoInicial = { nombre: "", precio: "", categoria: "", descripcion: "", imagen: "" };
+const estadoInicial = { nombre: "", precio: "", stock: "", categoria: "", descripcion: "", imagen: "" };
 
 const FormProductoContainer = ({ productoAEditar, onProductoGuardado, cancelar }) => {
   const [datosForm, setDatosForm] = useState(estadoInicial);
@@ -48,8 +48,13 @@ const FormProductoContainer = ({ productoAEditar, onProductoGuardado, cancelar }
     evento.preventDefault();
     const formulario = evento.currentTarget;
     const precio = Number(datosForm.precio);
+    const stock = Number(datosForm.stock);
     if (!datosForm.nombre.trim() || !Number.isFinite(precio) || precio <= 0) {
       setMensaje("Ingresá un nombre y un precio mayor que cero.");
+      return;
+    }
+    if (datosForm.stock === "" || !Number.isSafeInteger(stock) || stock < 0) {
+      setMensaje("Ingresá un stock entero, igual o mayor a cero.");
       return;
     }
     if (!productoAEditar && !imagen) {
@@ -66,7 +71,7 @@ const FormProductoContainer = ({ productoAEditar, onProductoGuardado, cancelar }
     try {
       const urlImagen = imagen ? (urlSubida || await subirImagenImgbb(imagen)) : datosForm.imagen;
       if (imagen && !urlSubida) setUrlSubida(urlImagen);
-      const datos = { nombre: datosForm.nombre.trim(), precio, categoria: datosForm.categoria.trim(), descripcion: datosForm.descripcion.trim(), imagen: urlImagen };
+      const datos = { nombre: datosForm.nombre.trim(), precio, stock, categoria: datosForm.categoria.trim(), descripcion: datosForm.descripcion.trim(), imagen: urlImagen };
       if (productoAEditar) await updateDoc(doc(db, "productos", productoAEditar.id), datos);
       else await addDoc(collection(db, "productos"), datos);
       formulario.reset();

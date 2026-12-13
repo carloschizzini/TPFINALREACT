@@ -62,6 +62,7 @@ function Panel() {
                 <div>
                   <strong>{p.nombre}</strong>
                   <p>{dinero(p.precio)}</p>
+                  <p>{Number.isSafeInteger(p.stock) && p.stock >= 0 ? `Stock: ${p.stock}` : "Stock sin configurar"}</p>
                 </div>
                 <div className="acciones">
                   <button className="secundario" onClick={() => editar(p)}>

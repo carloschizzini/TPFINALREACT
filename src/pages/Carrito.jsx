@@ -27,6 +27,7 @@ function Carrito() {
                     {item.nombre}
                   </Link>
                   <p>{dinero(item.precio)} c/u</p>
+                  <p>Disponibles: {item.stock}</p>
                   <button
                     className="enlace subrayado"
                     onClick={() => eliminarDelCarrito(item.id)}
@@ -44,6 +45,7 @@ function Carrito() {
                   <span>{item.cantidad}</span>
                   <button
                     aria-label={`Agregar uno de ${item.nombre}`}
+                    disabled={item.cantidad >= item.stock}
                     onClick={() => incrementarCantidad(item.id)}
                   >
                     +
@@ -63,6 +65,7 @@ function Carrito() {
               <strong>{dinero(cobroTotal())}</strong>
             </div>
             <p>Proyecto académico: no se realizan pagos reales.</p>
+            <p>Las cantidades se ajustan si cambia el stock disponible. Agregar al carrito no reserva productos.</p>
             <Link className="textoEnlace" to="/productos">
               Seguir comprando →
             </Link>

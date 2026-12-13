@@ -8,6 +8,9 @@ const FormProducto = ({ datosForm, manejarCambio, manejarCambioImagen, manejarEn
       <label>Precio
         <input name="precio" type="number" min="0.01" step="0.01" value={datosForm.precio} onChange={manejarCambio} required />
       </label>
+      <label>Stock disponible
+        <input name="stock" type="number" min="0" step="1" value={datosForm.stock} onChange={manejarCambio} required />
+      </label>
       <label>Categoría
         <input name="categoria" value={datosForm.categoria} onChange={manejarCambio} placeholder="Ej. Mates" />
       </label>

@@ -1,41 +1,24 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { doc, getDoc } from "firebase/firestore";
+import { doc, onSnapshot } from "firebase/firestore";
 import { db } from "../../firebase/config";
 import { useCarrito } from "../../context/CarritoContext";
 import { dinero, mensajeError } from "../../utils";
 
 function Detalle() {
   const { id } = useParams();
-  const { agregarACarrito } = useCarrito();
+  const { agregarACarrito, carrito } = useCarrito();
   const [producto, setProducto] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
   useEffect(() => {
-    let activo = true;
     setCargando(true);
     setProducto(null);
     setError("");
-    async function cargar() {
-      try {
-        if (!db) throw Error();
-        const resultado = await getDoc(doc(db, "productos", id));
-        if (activo)
-          setProducto(
-            resultado.exists()
-              ? { id: resultado.id, ...resultado.data() }
-              : null,
-          );
-      } catch (err) {
-        if (activo) setError(mensajeError(err));
-      } finally {
-        if (activo) setCargando(false);
-      }
-    }
-    cargar();
-    return () => {
-      activo = false;
-    };
+    return onSnapshot(doc(db, "productos", id), (resultado) => {
+      setProducto(resultado.exists() ? { id: resultado.id, ...resultado.data() } : null);
+      setCargando(false);
+    }, (err) => { setError(mensajeError(err)); setCargando(false); });
   }, [id]);
   if (cargando)
     return <p className="contenedor seccion">Cargando producto...</p>;
@@ -46,6 +29,8 @@ function Detalle() {
         <Link to="/productos">Volver al catálogo</Link>
       </div>
     );
+  const stock = Number.isSafeInteger(producto.stock) && producto.stock > 0 ? producto.stock : 0;
+  const cantidad = carrito.find((item) => item.id === producto.id)?.cantidad || 0;
   return (
     <section className="contenedor seccion">
       <Link className="volver" to="/productos">
@@ -64,8 +49,9 @@ function Detalle() {
           <h1>{producto.nombre}</h1>
           <p className="precio">{dinero(producto.precio)}</p>
           <p>{producto.descripcion || "Un producto elegido para vos."}</p>
-          <button className="boton" onClick={() => agregarACarrito({ producto, cantidad: 1 })}>
-            Agregar al carrito +
+          <p>{stock > 0 ? `Disponibles: ${stock}` : "Sin stock"}</p>
+          <button className="boton" disabled={cantidad >= stock} onClick={() => agregarACarrito({ producto, cantidad: 1 })}>
+            {stock === 0 ? "Sin stock" : cantidad >= stock ? "Máximo disponible en el carrito" : "Agregar al carrito +"}
           </button>
         </div>
       </div>

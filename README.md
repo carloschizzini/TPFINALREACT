@@ -29,4 +29,4 @@ Conectar el repositorio y desplegar. El comando de compilación es `npm run buil
 
 ## Funcionalidades
 
-Catálogo con búsqueda y paginación, detalle de producto, carrito con Context API, registro e ingreso con Firebase, y panel protegido con alta, edición y eliminación de productos. El carrito es una demostración: no procesa pagos ni crea pedidos reales.
+Catálogo con búsqueda y paginación, detalle de producto, carrito con Context API, registro e ingreso con Firebase, y panel protegido con alta, edición y eliminación de productos. El stock es un número entero que se configura en el panel. El carrito limita las cantidades al stock disponible y se ajusta cuando este cambia, pero no reserva unidades ni descuenta inventario: es una demostración sin pedidos ni pagos reales.
