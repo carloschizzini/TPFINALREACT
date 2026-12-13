@@ -15,6 +15,12 @@ Trabajo final de React: tienda de artículos inspirados en la bandera argentina.
 4. Crear en Authentication el usuario de evaluación `admin@gmail.com` con la contraseña `admin123`, según la consigna. Esta cuenta es exclusivamente para el trabajo académico y no debe utilizarse para una tienda real.
 5. Iniciar sesión con esa cuenta y cargar productos desde el panel. La colección utilizada es `productos`.
 
+## Subir imágenes con ImgBB
+
+El formulario permite seleccionar una imagen desde la computadora. Siguiendo el ejemplo de clase, la aplicación la sube a ImgBB y guarda en Firestore la dirección que recibe. Para habilitarlo, crear una clave propia de ImgBB y configurar `VITE_IMGBB_API_KEY` en un archivo `.env.local` para desarrollo y en las variables de Netlify para el despliegue. Al editar un producto se conserva su imagen si no se selecciona otra.
+
+La variable `VITE_IMGBB_API_KEY` se incluye en el código que recibe el navegador, aunque se configure en Netlify: cualquier visitante puede verla y usarla. Usar únicamente una clave destinada a este trabajo de demostración, sin datos sensibles ni privilegios adicionales.
+
 Las reglas de Firestore restringen las escrituras al UID del administrador; ocultar el panel en React por sí solo no alcanza. Como las credenciales de evaluación son públicas, cualquier persona que las conozca puede iniciar sesión como administrador y modificar los productos. No utilizar esta configuración para una tienda real.
 
 ## Netlify
