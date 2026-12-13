@@ -1,15 +1,17 @@
 import { Link } from "react-router-dom";
 import { useCarrito } from "../context/CarritoContext";
 import { dinero } from "../utils";
+import { FiPlus, FiMinus, FiTrash2 } from "react-icons/fi";
 
 function Carrito() {
-  const { carrito, decrementarCantidad, incrementarCantidad, eliminarDelCarrito, vaciarCarrito, cobroTotal } = useCarrito();
+  const { carrito, decrementarCantidad, incrementarCantidad, eliminarDelCarrito, vaciarCarrito, cobroTotal, aviso, setAviso } = useCarrito();
   return (
     <section className="contenedor seccion">
       <p className="etiqueta">TUS ELEGIDOS</p>
       <h1>
         Tu carrito<span>.</span>
       </h1>
+      {aviso && <div role="alert"><p>{aviso}</p><button className="secundario" onClick={() => setAviso("")}>Cerrar aviso</button></div>}
       {!carrito.length ? (
         <div className="vacio">
           <p>Tu carrito todavía está vacío.</p>
@@ -32,7 +34,7 @@ function Carrito() {
                     className="enlace subrayado"
                     onClick={() => eliminarDelCarrito(item.id)}
                   >
-                    Eliminar
+                    <FiTrash2 aria-hidden="true" /> Eliminar
                   </button>
                 </div>
                 <div className="controles">
@@ -40,7 +42,7 @@ function Carrito() {
                     aria-label={`Quitar uno de ${item.nombre}`}
                     onClick={() => decrementarCantidad(item.id)}
                   >
-                    −
+                    <FiMinus aria-hidden="true" />
                   </button>
                   <span>{item.cantidad}</span>
                   <button
@@ -48,7 +50,7 @@ function Carrito() {
                     disabled={item.cantidad >= item.stock}
                     onClick={() => incrementarCantidad(item.id)}
                   >
-                    +
+                    <FiPlus aria-hidden="true" />
                   </button>
                 </div>
                 <strong>{dinero(item.precio * item.cantidad)}</strong>

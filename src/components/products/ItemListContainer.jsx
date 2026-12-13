@@ -1,6 +1,9 @@
 import { useState } from "react";
 import useProductos from "../../hooks/useProductos";
 import ItemList from "./ItemList";
+import Cargando from "../Cargando";
+import SEO from "../SEO";
+import { FiSearch } from "react-icons/fi";
 
 function Catalogo() {
   const { productos, cargando, error, recargar } = useProductos();
@@ -15,6 +18,7 @@ function Catalogo() {
   const visibles = filtrados.slice((pagina - 1) * 6, pagina * 6);
   return (
     <section className="contenedor seccion">
+      <SEO titulo="Productos" descripcion="Explorá productos argentinos: mates, ropa y accesorios celestes y blancos." />
       <p className="etiqueta">DESCUBRÍ LA COLECCIÓN</p>
       <div className="tituloFila">
         <div>
@@ -33,11 +37,11 @@ function Catalogo() {
               setPagina(1);
             }}
           />
-          ⌕
+          <FiSearch aria-hidden="true" />
         </label>
       </div>
       {cargando ? (
-        <p role="status">Cargando productos...</p>
+        <Cargando texto="Cargando productos..." />
       ) : error ? (
         <div role="alert">
           <p>{error}</p>

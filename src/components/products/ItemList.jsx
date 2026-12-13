@@ -1,10 +1,11 @@
 import Item from "./Item";
+import { Row, Col } from "react-bootstrap";
 
 const ItemList = ({ productos }) => (
-  <div className="grilla">
+  <Row className="g-4">
     {productos.map((producto) => (
-      <Item key={producto.id} producto={producto} />
+      <Col key={producto.id} xs={12} sm={6} lg={4}><Item producto={producto} /></Col>
     ))}
-  </div>
+  </Row>
 );
 export default ItemList;

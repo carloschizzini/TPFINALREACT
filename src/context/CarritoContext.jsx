@@ -7,6 +7,7 @@ export const useCarrito = () => useContext(CarritoContext);
 
 export const CarritoProvider = ({ children }) => {
   const [carrito, setCarrito] = useState([]);
+  const [aviso, setAviso] = useState('');
   const idsCarrito = carrito.map((item) => item.id).sort().join(',');
 
   // Si cambia el stock en Firebase, ajustamos el carrito a lo disponible.
@@ -21,6 +22,7 @@ export const CarritoProvider = ({ children }) => {
           .filter((item) => item.cantidad > 0));
       }, () => {
         // Sin poder verificar el stock, no se permite seguir agregando unidades.
+        setAviso('No se pudo verificar el stock de un producto y se quitó del carrito. Revisá tu conexión e intentá agregarlo de nuevo.');
         setCarrito((previo) => previo.filter((item) => item.id !== id));
       })
     );
@@ -42,5 +44,5 @@ export const CarritoProvider = ({ children }) => {
   const vaciarCarrito = () => setCarrito([]);
   const itemsEnCarrito = () => carrito.reduce((total, item) => total + item.cantidad, 0);
   const cobroTotal = () => carrito.reduce((total, item) => total + item.precio * item.cantidad, 0);
-  return <CarritoContext.Provider value={{ carrito, agregarACarrito, eliminarDelCarrito, incrementarCantidad, decrementarCantidad, vaciarCarrito, itemsEnCarrito, cobroTotal }}>{children}</CarritoContext.Provider>;
+  return <CarritoContext.Provider value={{ carrito, agregarACarrito, eliminarDelCarrito, incrementarCantidad, decrementarCantidad, vaciarCarrito, itemsEnCarrito, cobroTotal, aviso, setAviso }}>{children}</CarritoContext.Provider>;
 };

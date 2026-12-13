@@ -4,11 +4,17 @@ import { db } from "../firebase/config";
 import useProductos from "../hooks/useProductos";
 import { dinero, mensajeError } from "../utils";
 import FormProductoContainer from "../components/products/FormProductoContainer";
+import Modal from "react-bootstrap/Modal";
+import { FiEdit2, FiTrash2 } from "react-icons/fi";
+import Cargando from "../components/Cargando";
+import SEO from "../components/SEO";
 
 function Panel() {
   const { productos, cargando, error, recargar } = useProductos();
   const [editando, setEditando] = useState(null);
   const [mensaje, setMensaje] = useState("");
+  const [productoABorrar, setProductoABorrar] = useState(null);
+  const [borrando, setBorrando] = useState(false);
   function editar(producto) {
     setEditando(producto);
     setMensaje("");
@@ -18,18 +24,23 @@ function Panel() {
     setEditando(null);
   }
   async function borrar(producto) {
-    if (!window.confirm(`¿Eliminar ${producto.nombre}?`)) return;
+    setBorrando(true);
     try {
       await deleteDoc(doc(db, "productos", producto.id));
       if (editando?.id === producto.id) cancelar();
       setMensaje("Producto eliminado.");
+      setProductoABorrar(null);
       recargar();
     } catch (err) {
       setMensaje(mensajeError(err));
+      setProductoABorrar(null);
+    } finally {
+      setBorrando(false);
     }
   }
   return (
     <section className="contenedor seccion">
+      <SEO titulo="Panel de productos" descripcion="Administración del catálogo de ¡Viva Argentina!." />
       <p className="etiqueta">ADMINISTRACIÓN</p>
       <h1>
         Panel de productos<span>.</span>
@@ -46,7 +57,7 @@ function Panel() {
           <h2>Productos existentes</h2>
           {mensaje && <p role="status">{mensaje}</p>}
           {cargando ? (
-            <p>Cargando productos...</p>
+            <Cargando texto="Cargando productos..." />
           ) : error ? (
             <div role="alert">
               <p>{error}</p>
@@ -66,10 +77,10 @@ function Panel() {
                 </div>
                 <div className="acciones">
                   <button className="secundario" onClick={() => editar(p)}>
-                    Editar
+                    <FiEdit2 aria-hidden="true" /> Editar
                   </button>
-                  <button className="secundario" onClick={() => borrar(p)}>
-                    Eliminar
+                  <button className="secundario" onClick={() => setProductoABorrar(p)}>
+                    <FiTrash2 aria-hidden="true" /> Eliminar
                   </button>
                 </div>
               </div>
@@ -77,6 +88,14 @@ function Panel() {
           )}
         </div>
       </div>
+      <Modal show={Boolean(productoABorrar)} onHide={() => !borrando && setProductoABorrar(null)} aria-labelledby="titulo-eliminar" centered>
+        <Modal.Header closeButton={!borrando} closeLabel="Cerrar"><Modal.Title id="titulo-eliminar">Eliminar producto</Modal.Title></Modal.Header>
+        <Modal.Body>¿Querés eliminar {productoABorrar?.nombre}? Esta acción no se puede deshacer.</Modal.Body>
+        <Modal.Footer>
+          <button className="secundario" disabled={borrando} onClick={() => setProductoABorrar(null)}>Cancelar</button>
+          <button className="boton" disabled={borrando} onClick={() => borrar(productoABorrar)}>{borrando ? "Eliminando..." : "Eliminar producto"}</button>
+        </Modal.Footer>
+      </Modal>
     </section>
   );
 }

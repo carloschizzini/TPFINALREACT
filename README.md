@@ -1,6 +1,6 @@
 # ¡Viva Argentina!
 
-Trabajo final de React: tienda de artículos inspirados en la bandera argentina. Usa React, Vite, React Router, Context API, Firebase Authentication y Cloud Firestore.
+Trabajo final de React: tienda de artículos inspirados en la bandera argentina. Usa React, Vite, React Router, Context API, Firebase Authentication y Cloud Firestore. La grilla y el modal usan React-Bootstrap; también se utilizan styled-components, React Icons y React Helmet para los títulos y descripciones de las páginas.
 
 ## Ejecutar localmente
 
@@ -30,3 +30,5 @@ Conectar el repositorio y desplegar. El comando de compilación es `npm run buil
 ## Funcionalidades
 
 Catálogo con búsqueda y paginación, detalle de producto, carrito con Context API, registro e ingreso con Firebase, y panel protegido con alta, edición y eliminación de productos. El stock es un número entero que se configura en el panel. El carrito limita las cantidades al stock disponible y se ajusta cuando este cambia, pero no reserva unidades ni descuenta inventario: es una demostración sin pedidos ni pagos reales.
+
+La búsqueda y la paginación se hacen en el navegador sobre los productos recibidos de Firebase. Para un catálogo muy grande sería necesario paginar también las consultas a la base de datos.

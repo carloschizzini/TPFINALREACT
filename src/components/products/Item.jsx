@@ -1,13 +1,21 @@
 import { Link } from "react-router-dom";
 import { useCarrito } from "../../context/CarritoContext";
 import { dinero } from "../../utils";
+import styled from "styled-components";
+import { FiPlus } from "react-icons/fi";
+
+const TarjetaProducto = styled.article`
+  background: white;
+  border: 1px solid #e5eded;
+  height: 100%;
+`;
 
 function Tarjeta({ producto }) {
   const { agregarACarrito, carrito } = useCarrito();
   const stock = Number.isSafeInteger(producto.stock) && producto.stock > 0 ? producto.stock : 0;
   const cantidad = carrito.find((item) => item.id === producto.id)?.cantidad || 0;
   return (
-    <article className="tarjeta">
+    <TarjetaProducto>
       <Link to={`/producto/${producto.id}`} className="imagenProducto">
         {producto.imagen ? (
           <img src={producto.imagen} alt={producto.nombre} />
@@ -30,11 +38,11 @@ function Tarjeta({ producto }) {
             disabled={cantidad >= stock}
             onClick={() => agregarACarrito({ producto, cantidad: 1 })}
           >
-            +
+            <FiPlus aria-hidden="true" />
           </button>
         </div>
       </div>
-    </article>
+    </TarjetaProducto>
   );
 }
 export default Tarjeta;

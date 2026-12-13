@@ -8,6 +8,7 @@ import Login from "./pages/Login";
 import Registro from "./pages/Registro";
 import RutaProtegida from "./components/RutaProtegida";
 import Panel from "./pages/Panel";
+import SEO from "./components/SEO";
 
 const App = () => (
   <Routes>
@@ -30,6 +31,7 @@ const App = () => (
         path="*"
         element={
           <div className="contenedor seccion">
+            <SEO titulo="Página no encontrada" descripcion="La página solicitada no existe." />
             <h1>Página no encontrada</h1>
             <Link to="/">Volver al inicio</Link>
           </div>

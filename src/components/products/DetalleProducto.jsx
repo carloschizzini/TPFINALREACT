@@ -4,6 +4,9 @@ import { doc, onSnapshot } from "firebase/firestore";
 import { db } from "../../firebase/config";
 import { useCarrito } from "../../context/CarritoContext";
 import { dinero, mensajeError } from "../../utils";
+import Cargando from "../Cargando";
+import SEO from "../SEO";
+import { FiShoppingCart } from "react-icons/fi";
 
 function Detalle() {
   const { id } = useParams();
@@ -21,10 +24,11 @@ function Detalle() {
     }, (err) => { setError(mensajeError(err)); setCargando(false); });
   }, [id]);
   if (cargando)
-    return <p className="contenedor seccion">Cargando producto...</p>;
+    return <div className="contenedor seccion"><SEO titulo="Producto" descripcion="Detalle del producto." /><Cargando texto="Cargando producto..." /></div>;
   if (error || !producto)
     return (
       <div className="contenedor seccion">
+        <SEO titulo="Producto no encontrado" descripcion="No encontramos el producto solicitado." />
         <p role="alert">{error || "No encontramos este producto."}</p>
         <Link to="/productos">Volver al catálogo</Link>
       </div>
@@ -33,6 +37,7 @@ function Detalle() {
   const cantidad = carrito.find((item) => item.id === producto.id)?.cantidad || 0;
   return (
     <section className="contenedor seccion">
+      <SEO titulo={producto.nombre} descripcion={producto.descripcion || `Conocé ${producto.nombre} en ¡Viva Argentina!.`} />
       <Link className="volver" to="/productos">
         ← Volver a productos
       </Link>
@@ -51,7 +56,7 @@ function Detalle() {
           <p>{producto.descripcion || "Un producto elegido para vos."}</p>
           <p>{stock > 0 ? `Disponibles: ${stock}` : "Sin stock"}</p>
           <button className="boton" disabled={cantidad >= stock} onClick={() => agregarACarrito({ producto, cantidad: 1 })}>
-            {stock === 0 ? "Sin stock" : cantidad >= stock ? "Máximo disponible en el carrito" : "Agregar al carrito +"}
+            <FiShoppingCart aria-hidden="true" /> {stock === 0 ? "Sin stock" : cantidad >= stock ? "Máximo disponible en el carrito" : "Agregar al carrito"}
           </button>
         </div>
       </div>
