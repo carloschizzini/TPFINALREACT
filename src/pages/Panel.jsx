@@ -8,6 +8,20 @@ import Modal from "react-bootstrap/Modal";
 import { FiEdit2, FiTrash2 } from "react-icons/fi";
 import Cargando from "../components/Cargando";
 import SEO from "../components/SEO";
+import styled from "styled-components";
+
+const ProductoAdmin = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid #dce6e8;
+  padding: 20px 0;
+
+  p {
+    color: #718791;
+  }
+`;
 
 function Panel() {
   const { productos, cargando, error, recargar } = useProductos();
@@ -40,7 +54,10 @@ function Panel() {
   }
   return (
     <section className="contenedor seccion">
-      <SEO titulo="Panel de productos" descripcion="Administración del catálogo de ¡Viva Argentina!." />
+      <SEO
+        titulo="Panel de productos"
+        descripcion="Administración del catálogo de ¡Viva Argentina!."
+      />
       <p className="etiqueta">ADMINISTRACIÓN</p>
       <h1>
         Panel de productos<span>.</span>
@@ -51,7 +68,10 @@ function Panel() {
           key={editando?.id || "nuevo"}
           productoAEditar={editando}
           cancelar={cancelar}
-          onProductoGuardado={() => { cancelar(); recargar(); }}
+          onProductoGuardado={() => {
+            cancelar();
+            recargar();
+          }}
         />
         <div>
           <h2>Productos existentes</h2>
@@ -69,31 +89,60 @@ function Panel() {
             <p>Todavía no hay productos.</p>
           ) : (
             productos.map((p) => (
-              <div className="productoAdmin" key={p.id}>
+              <ProductoAdmin key={p.id}>
                 <div>
                   <strong>{p.nombre}</strong>
                   <p>{dinero(p.precio)}</p>
-                  <p>{Number.isSafeInteger(p.stock) && p.stock >= 0 ? `Stock: ${p.stock}` : "Stock sin configurar"}</p>
+                  <p>
+                    {Number.isSafeInteger(p.stock) && p.stock >= 0
+                      ? `Stock: ${p.stock}`
+                      : "Stock sin configurar"}
+                  </p>
                 </div>
                 <div className="acciones">
                   <button className="secundario" onClick={() => editar(p)}>
                     <FiEdit2 aria-hidden="true" /> Editar
                   </button>
-                  <button className="secundario" onClick={() => setProductoABorrar(p)}>
+                  <button
+                    className="secundario"
+                    onClick={() => setProductoABorrar(p)}
+                  >
                     <FiTrash2 aria-hidden="true" /> Eliminar
                   </button>
                 </div>
-              </div>
+              </ProductoAdmin>
             ))
           )}
         </div>
       </div>
-      <Modal show={Boolean(productoABorrar)} onHide={() => !borrando && setProductoABorrar(null)} aria-labelledby="titulo-eliminar" centered>
-        <Modal.Header closeButton={!borrando} closeLabel="Cerrar"><Modal.Title id="titulo-eliminar">Eliminar producto</Modal.Title></Modal.Header>
-        <Modal.Body>¿Querés eliminar {productoABorrar?.nombre}? Esta acción no se puede deshacer.</Modal.Body>
+      <Modal
+        show={Boolean(productoABorrar)}
+        onHide={() => !borrando && setProductoABorrar(null)}
+        aria-labelledby="titulo-eliminar"
+        centered
+      >
+        <Modal.Header closeButton={!borrando} closeLabel="Cerrar">
+          <Modal.Title id="titulo-eliminar">Eliminar producto</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          ¿Querés eliminar {productoABorrar?.nombre}? Esta acción no se puede
+          deshacer.
+        </Modal.Body>
         <Modal.Footer>
-          <button className="secundario" disabled={borrando} onClick={() => setProductoABorrar(null)}>Cancelar</button>
-          <button className="boton" disabled={borrando} onClick={() => borrar(productoABorrar)}>{borrando ? "Eliminando..." : "Eliminar producto"}</button>
+          <button
+            className="secundario"
+            disabled={borrando}
+            onClick={() => setProductoABorrar(null)}
+          >
+            Cancelar
+          </button>
+          <button
+            className="boton"
+            disabled={borrando}
+            onClick={() => borrar(productoABorrar)}
+          >
+            {borrando ? "Eliminando..." : "Eliminar producto"}
+          </button>
         </Modal.Footer>
       </Modal>
     </section>
